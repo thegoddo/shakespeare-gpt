@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local data
+chat_history.db*
+reference.json
+data/input.txt
+
+# Secrets (the frontend has its own .gitignore too)
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
