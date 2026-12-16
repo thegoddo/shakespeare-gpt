@@ -130,6 +130,22 @@ To generate text from the command line instead:
 .venv\Scripts\python.exe sample.py --prompt "ROMEO:" --chars 500
 ```
 
+## Logo, icons and share image
+
+The logo is the Chandos portrait of Shakespeare (public domain), kept at
+`assets/shakespeare-portrait.jpg`. `make_brand_assets.py` crops and resizes it into the
+favicon, app icons, the round logo on the chat screen, and the 1200×630 image shown when the
+link is shared (title set in Garamond from `C:\Windows\Fonts`). To regenerate them, for
+example after replacing the portrait:
+
+```powershell
+.venv\Scripts\python.exe make_brand_assets.py
+```
+
+Page metadata (title, description, Open Graph and X/Twitter cards, theme colour) is in
+`frontend/app/layout.tsx`, and the web app manifest in `frontend/app/manifest.ts`. On Vercel,
+share links use the production domain automatically.
+
 ## Chat history API
 
 | Method and path | Does |

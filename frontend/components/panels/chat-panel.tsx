@@ -1,6 +1,7 @@
 "use client";
 
 import { ComposerPrimitive, MessagePrimitive, ThreadPrimitive } from "@assistant-ui/react";
+import Image from "next/image";
 import { useChatStore } from "@/components/chat-store";
 
 export function ChatPanel() {
@@ -11,6 +12,14 @@ export function ChatPanel() {
       <ThreadPrimitive.Viewport className="flex flex-1 flex-col overflow-y-auto px-4 pt-6">
         <ThreadPrimitive.Empty>
           <div className="m-auto max-w-sm text-center text-sm text-neutral-400">
+            <Image
+              src="/icons/logo-96.png"
+              alt=""
+              width={64}
+              height={64}
+              priority
+              className="mx-auto mb-3 rounded-full ring-1 ring-neutral-700"
+            />
             <p className="font-serif text-lg text-neutral-200">Shakespeare GPT</p>
             <p className="mt-2">
               Type the start of a passage, such as <span className="font-mono">ROMEO:</span>, and the
