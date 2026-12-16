@@ -1,6 +1,6 @@
 "use client";
 
-import { ComposerPrimitive, MessagePrimitive, ThreadPrimitive } from "@assistant-ui/react";
+import { ComposerPrimitive, MessagePartPrimitive, MessagePrimitive, ThreadPrimitive } from "@assistant-ui/react";
 import Image from "next/image";
 import { useChatStore } from "@/components/chat-store";
 
@@ -63,11 +63,25 @@ function UserMessage() {
   );
 }
 
+// Reply text exactly as generated. Smoothing is off: the model already streams one character at
+// a time, and assistant-ui's smoothing only advances on animation frames, which browsers pause in
+// background tabs. With it on, a reply could stop part-way on screen though the full text arrived.
+function ReplyText() {
+  return (
+    <>
+      <MessagePartPrimitive.Text smooth={false} />
+      <MessagePartPrimitive.InProgress>
+        <span className="font-sans text-neutral-500"> ●</span>
+      </MessagePartPrimitive.InProgress>
+    </>
+  );
+}
+
 function AssistantMessage() {
   return (
     <MessagePrimitive.Root className="mb-6">
       <div className="whitespace-pre-wrap font-serif text-[15px] leading-relaxed text-neutral-200">
-        <MessagePrimitive.Parts />
+        <MessagePrimitive.Parts components={{ Text: ReplyText }} />
       </div>
     </MessagePrimitive.Root>
   );
